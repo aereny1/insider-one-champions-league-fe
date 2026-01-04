@@ -1,0 +1,11 @@
+{
+  "name": "insider-one-champions-league-fe",
+  "version": "1.0.0",
+  "description": "Insider One Chanpions League Vue.js Front-end project",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest"
+  },
+  "author": "",
+  "license": "ISC"
+}
