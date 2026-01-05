@@ -1,13 +1,13 @@
 import { createWebHistory, createRouter } from 'vue-router'
 
-import TournamentTeams from "./pages/TournamentTeams.vue";
-import GeneratedFixtures from "./pages/GeneratedFixtures.vue";
-import Simulation from "./pages/Simulation.vue";
+import TournamentTeamsPage from "./pages/TournamentTeamsPage.vue";
+import GeneratedFixturesPage from "./pages/GeneratedFixturesPage.vue";
+import SimulationPage from "./pages/SimulationPage.vue";
 
 const routes = [
-    { path: '/', component: TournamentTeams },
-    { path: '/fixtures', component: GeneratedFixtures },
-    { path: '/simulation', component: Simulation },
+    { path: '/', component: TournamentTeamsPage },
+    { path: '/fixtures', component: GeneratedFixturesPage },
+    { path: '/simulation', component: SimulationPage },
 ]
 
 export const router = createRouter({
