@@ -8,7 +8,10 @@ defineProps<{ title: string }>()
 
 <style scoped>
 .title {
-  font-size: 2em;
-  margin-bottom: 1em;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--text-color);
+  margin: 0;
+  text-align: center;
 }
 </style>
