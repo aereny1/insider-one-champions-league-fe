@@ -1,49 +1,73 @@
 <script setup lang="ts">
+type EditableTeam = {
+  id: number;
+  name: string;
+  power: number;
+};
+
 defineProps<{
-  teams: Array<{
-    id: number;
-    name: string;
-  }>;
+  teams: EditableTeam[];
+}>();
+
+const emit = defineEmits<{
+  (event: "remove", id: number): void;
 }>();
 </script>
 
 <template>
-  <table class="table">
-    <thead class="table-header">
-    <tr>
-      <th class="cell">Team Name</th>
-    </tr>
+  <table class="data-table editable-table">
+    <thead>
+      <tr>
+        <th>Team Name</th>
+        <th>Power</th>
+        <th></th>
+      </tr>
     </thead>
-    <tbody class="table-body">
-    <tr v-for="team in teams" :key="team.id">
-      <td class="cell">{{ team.name }}</td>
-    </tr>
+    <tbody>
+      <tr v-for="team in teams" :key="team.id">
+        <td>
+          <input v-model="team.name" class="table-input" type="text" placeholder="Team name" />
+        </td>
+        <td>
+          <input
+            v-model.number="team.power"
+            class="table-input table-input--number"
+            type="number"
+            min="0"
+            max="100"
+          />
+        </td>
+        <td class="action-cell">
+          <button class="action-button danger-button" @click="emit('remove', team.id)">
+            Remove
+          </button>
+        </td>
+      </tr>
     </tbody>
   </table>
 </template>
 
 <style scoped>
-.table {
+.editable-table th:last-child,
+.editable-table td:last-child {
+  text-align: right;
+  width: 140px;
+}
+
+.table-input {
   width: 100%;
-  border-collapse: collapse;
-  border: 1px solid #ddd;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--background-alt);
+  font-family: inherit;
+  font-size: 0.95rem;
 }
 
-.table-header {
-  background-color: #002d21;
+.table-input--number {
+  max-width: 120px;
 }
 
-.table-body {
-  background-color: #032f2e;
-}
-
-.table-header .cell {
-  border-bottom: 2px solid #ddd;
-}
-
-.table-header  .cell , .table-body .cell {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+.action-cell {
+  text-align: right;
 }
 </style>
